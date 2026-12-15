@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68,<81"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agente-fito-sag"
+version = "0.1.0"
+description = "Agente LLM (MiniMax) que valida planes de aplicacion de plaguicidas contra el registro SAG Chile y la NT 209 (LMR)"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<9"]
+
+[project.scripts]
+agente-fito = "agente_fito.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

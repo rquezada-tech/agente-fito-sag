@@ -1,0 +1,949 @@
+{
+ "_meta": {
+  "fuente": "SAG Chile. Listado Sistematizado de Plaguicidas Prohibidos con Sustancias Activas (Res. N 6.149 de 2023) y Listado de Plaguicidas de Uso Agricola Restringidos en Chile (F-RIS-RAI-PA-012, act. 24-02-2020).",
+  "descargado": "2026-12-14",
+  "nota": "Extraccion automatica del PDF oficial via pdftotext -layout. Verificar contra el PDF ante uso regulatorio."
+ },
+ "prohibidos": [
+  {
+   "sustancia_activa": "Monofluoroacetato de sodio",
+   "nombre_quimico": "UIQPA y",
+   "cas": "62-74-8",
+   "sinonimos": [
+    "Compuesto 1080                                                                (Suspensió    uso:"
+   ]
+  },
+  {
+   "sustancia_activa": "DDT",
+   "nombre_quimico": "UIQPA y",
+   "cas": "1",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "pp’-DDT",
+   "nombre_quimico": "1,1,1-Tricloro-2,2-",
+   "cas": "50-29-3",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "op’-DDT",
+   "nombre_quimico": "1,1,1-Tricloro-2-(2-",
+   "cas": "789-02-6",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "oo’-DDT",
+   "nombre_quimico": "1,1,1-Tricloro-2,2-",
+   "cas": "6734-84-5",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Dibromuro de etileno",
+   "nombre_quimico": "UIQPA y",
+   "cas": "1",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Dieldrina",
+   "nombre_quimico": "(1R,4S,4aS,5R,6R,",
+   "cas": "60-57-1",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Endrina                               (1R,4S,4aS,5S,6S,",
+   "nombre_quimico": "",
+   "cas": "72-20-8",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Heptacloro",
+   "nombre_quimico": "1,4,5,6,7,8,8-",
+   "cas": "76-44-8",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Clordano",
+   "nombre_quimico": "1,2,4,5,6,7,8,8-",
+   "cas": "57-74-9",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "cis-clordano",
+   "nombre_quimico": "",
+   "cas": "5103-71-9",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "trans-clordano",
+   "nombre_quimico": "",
+   "cas": "5103-74-2",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Aldrina",
+   "nombre_quimico": "",
+   "cas": "309-00-2",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Daminozida",
+   "nombre_quimico": "Ácido N-",
+   "cas": "1596-84-5",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Acetato de mercurio",
+   "nombre_quimico": "Acetato de mercurio",
+   "cas": "1600-27-7",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Naftenato de mercurio",
+   "nombre_quimico": "",
+   "cas": "1336-96-5",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Oleato mercúrico",
+   "nombre_quimico": "(Z)-Octadec-9-enoato",
+   "cas": "1191-80-6",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Pentanodiona de mercurio",
+   "nombre_quimico": "(Z)-4-Oxopent-2-en-2-",
+   "cas": "14024-55-",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Fenato de mercurio",
+   "nombre_quimico": "Fenóxido de",
+   "cas": "588-66-9",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Acetato de metilmercurio",
+   "nombre_quimico": "Acetato de",
+   "cas": "108-07-6",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Benzoato de metilmercurio",
+   "nombre_quimico": "Benzoato de",
+   "cas": "3626-13-9",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Propionato de metilmercurio",
+   "nombre_quimico": "Propionato",
+   "cas": "5903-10-6",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "8-Quinolinolato de metilmercurio",
+   "nombre_quimico": "Quinolin-8-olato de",
+   "cas": "86-85-1",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Diciandiamida de metilmercurio",
+   "nombre_quimico": "1-Ciano-3-",
+   "cas": "502-39-6",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Hidroximercuri-o-clorofenol",
+   "nombre_quimico": "(3-Cloro-4-",
+   "cas": "538-04-5",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Hidróxido de metilmercurio",
+   "nombre_quimico": "Hidróxido de",
+   "cas": "1184-57-2",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "2,3-Dihidroxipropilmercapturo de",
+   "nombre_quimico": "(RS)-3-",
+   "cas": "2597-95-7",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Urea Fenilmercúrica",
+   "nombre_quimico": "(Fenilmercurio)urea",
+   "cas": "2279-64-3",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Acetato de fenilmercurio",
+   "nombre_quimico": "Acetato de",
+   "cas": "62-38-4",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Acetato amónico de fenilmercurio",
+   "nombre_quimico": "Acetato amónico",
+   "cas": "53404-67-",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Propionato amónico de",
+   "nombre_quimico": "Propionato amónico",
+   "cas": "53404-68-",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Borato de fenilmercurio",
+   "nombre_quimico": "Dihidrógeno",
+   "cas": "102-98-7",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Carbonato de fenilmercurio",
+   "nombre_quimico": "Carbonato",
+   "cas": "53404-69-",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Cloruro de fenilmercurio",
+   "nombre_quimico": "Cloruro de",
+   "cas": "100-56-1",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Dimetilditiocarbamato",
+   "nombre_quimico": "Dimetilditiocarbamato",
+   "cas": "32407-99-",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "2-Etilhexanoato de fenilmercurio",
+   "nombre_quimico": "2-Etilhexanoato",
+   "cas": "13302-00-",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Formamida fenilmercúrica",
+   "nombre_quimico": "Formamida N-",
+   "cas": "22894-47-",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Hidróxido de fenilmercurio",
+   "nombre_quimico": "Hidróxido",
+   "cas": "100-57-2",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "8-quinolinolato de fenilmercurio",
+   "nombre_quimico": "Quinolin-8-olato de",
+   "cas": "14354-56-",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Lactato de fenilmercurio",
+   "nombre_quimico": "2-",
+   "cas": "122-64-5",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Laurilmercapturo de fenilmercurio",
+   "nombre_quimico": "Laurilmercapturo",
+   "cas": "",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Acetato monoetanolamónico de",
+   "nombre_quimico": "Acetato",
+   "cas": "5822-97-9",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Lactato monoetanolamónico de",
+   "nombre_quimico": "Lactato",
+   "cas": "53404-70-",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Naftenato de fenilmercurio",
+   "nombre_quimico": "Naftenato",
+   "cas": "31632-68-",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Nitrato de fenilmercurio",
+   "nombre_quimico": "Nitrato de",
+   "cas": "55-68-5",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Oleato de fenilmercurio",
+   "nombre_quimico": "Oleato fenilmercúrico;",
+   "cas": "104-60-9",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Propionato de fenilmercurio",
+   "nombre_quimico": "Propionato",
+   "cas": "103-27-5",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Salicilato de fenilmercurio",
+   "nombre_quimico": "Salicilato de",
+   "cas": "28086-13-",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Tiocianato de fenilmercurio",
+   "nombre_quimico": "Tiocianato",
+   "cas": "16751-55-",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Lactato trietanolamónico de",
+   "nombre_quimico": "Lactato",
+   "cas": "23319-66-",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Tiomersal",
+   "nombre_quimico": "Sal sódica de (2-",
+   "cas": "54-64-8",
+   "sinonimos": [
+    "Timerosal                  (Etilmercuritio)benzoato                                         fabricac"
+   ]
+  },
+  {
+   "sustancia_activa": "Dimetilditiocarbamato de mercurio",
+   "nombre_quimico": "Dimetilditiocarbamato",
+   "cas": "15415-64-",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Pentaclorofenato de metilmercurio",
+   "nombre_quimico": "Pentaclorofenato de",
+   "cas": "5902-76-1",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Acetato de etilmercurio",
+   "nombre_quimico": "Acetato de",
+   "cas": "109-62-6",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Bromuro de etilmercurio",
+   "nombre_quimico": "Bromuro de",
+   "cas": "107-26-6",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Cloruro de etilmercurio",
+   "nombre_quimico": "Cloruro de",
+   "cas": "107-27-7",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "2,3-Dihidroxipropil mercapturo de",
+   "nombre_quimico": "(RS)-3-",
+   "cas": "2597-92-4",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Fosfato de etilmercurio",
+   "nombre_quimico": "",
+   "cas": "2235-25-8",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "N-(etilmercurio)-p-",
+   "nombre_quimico": "N-(Etilmercurio)-4-",
+   "cas": "517-16-8",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Acetato de metoxietilmercurio",
+   "nombre_quimico": "Acetato (2-",
+   "cas": "151-38-2",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Cloruro de 2-metoxietilmercurio",
+   "nombre_quimico": "Cloruro de (2-",
+   "cas": "123-88-6",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Acetato de 2-hidroxietilmercurio",
+   "nombre_quimico": "Acetato",
+   "cas": "4665-55-8",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Bromuro de (3-etoxipropil)mercurio",
+   "nombre_quimico": "Bromuro de (3-",
+   "cas": "6012-84-6",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Hidroximercuriclorofenol",
+   "nombre_quimico": "",
+   "cas": "1320-80-5",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Metilmercurionitrilo",
+   "nombre_quimico": "Cianuro",
+   "cas": "2597-97-9",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Hidrargafeno",
+   "nombre_quimico": "3,3'-Metilenobis(2-",
+   "cas": "14235-86-",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Acetato de tolilmercurio",
+   "nombre_quimico": "Acetato de",
+   "cas": "1300-78-3",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Etilmercuriclorendimida",
+   "nombre_quimico": "Etil(4,5,6,7,8,8-",
+   "cas": "2597-93-5",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Metilmercuriclorendimida",
+   "nombre_quimico": "N-(Metilmercuri)-",
+   "cas": "5902-79-4",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Cloruro mercúrico",
+   "nombre_quimico": "Cloruro de",
+   "cas": "7487-94-7",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Óxido mercúrico",
+   "nombre_quimico": "Óxido de mercurio(II);",
+   "cas": "21908-53-",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Cloruro mercurioso",
+   "nombre_quimico": "Cloruro de",
+   "cas": "7546-30-7",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Mevinfós",
+   "nombre_quimico": "Fosfato de dimetilo y",
+   "cas": "7786-34-7",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Z-Mevinfós",
+   "nombre_quimico": "Fosfato de dimetilo y",
+   "cas": "338-45-4",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "E-Mevinfós",
+   "nombre_quimico": "Fosfato de dimetilo y",
+   "cas": "26718-65-",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "2,4,5-T",
+   "nombre_quimico": "Ácido (2,4,5-",
+   "cas": "93-76-5",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "2,4,5-T-trolamina",
+   "nombre_quimico": "(2,4,5-",
+   "cas": "3813-14-7",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "2,4,5-T-trietilamonio",
+   "nombre_quimico": "(2,4,5-",
+   "cas": "57213-69-",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "2,4,5-T-isoctilo",
+   "nombre_quimico": "(2,4,5-",
+   "cas": "25168-15-",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Clordimeform",
+   "nombre_quimico": "N2-(4-Cloro-o-tolil)-",
+   "cas": "6164-98-3",
+   "sinonimos": [
+    "Clorofenamidina,           CAS: N’-(4-Cloro-2-metilfenil)-"
+   ]
+  },
+  {
+   "sustancia_activa": "Clorhidrato de clordimeform",
+   "nombre_quimico": "Clorhidrato de N2-(4-",
+   "cas": "19750-95-",
+   "sinonimos": [
+    "Canfecloro                 reacción de canfenos              CE: 232-283-3                 23-07-199"
+   ]
+  },
+  {
+   "sustancia_activa": "Toxafeno",
+   "nombre_quimico": "Una mezcla de",
+   "cas": "8001-35-2",
+   "sinonimos": [
+    "Canfecloro                 reacción de canfenos              CE: 232-283-3                 23-07-199"
+   ]
+  },
+  {
+   "sustancia_activa": "Gamma-HCH",
+   "nombre_quimico": "1α,2α,3β,4α,5α,6β-",
+   "cas": "58-89-9",
+   "sinonimos": [
+    "Paratión-etilo             CAS: Fosforotioato de O-(4-                                     fabricaci"
+   ]
+  },
+  {
+   "sustancia_activa": "Paratión",
+   "nombre_quimico": "Fosforotioato de O,O-",
+   "cas": "56-38-2",
+   "sinonimos": [
+    "Paratión-etilo             CAS: Fosforotioato de O-(4-                                     fabricaci"
+   ]
+  },
+  {
+   "sustancia_activa": "Paratión-metilo",
+   "nombre_quimico": "Fosforotioato de O,O-",
+   "cas": "298-00-0",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Hexaclorobenceno",
+   "nombre_quimico": "1,2,3,4,5,6-",
+   "cas": "118-74-1",
+   "sinonimos": [
+    "HCB                        CAS: 1,2,3,4,5,6-"
+   ]
+  },
+  {
+   "sustancia_activa": "Mirex",
+   "nombre_quimico": "",
+   "cas": "2385-85-5",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Pentaclorofenol",
+   "nombre_quimico": "Pentaclorofenol.",
+   "cas": "87-86-5",
+   "sinonimos": [
+    "PCF"
+   ]
+  },
+  {
+   "sustancia_activa": "Pentaclorofenato de sodio",
+   "nombre_quimico": "Pentaclorofenato de",
+   "cas": "131-52-2",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Laurato de pentaclorofenilo",
+   "nombre_quimico": "Laurato de",
+   "cas": "3772-94-9",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Clordecona",
+   "nombre_quimico": "",
+   "cas": "143-50-0",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Alfa-HCH",
+   "nombre_quimico": "1α,2α,3β,4α,5β,6β-",
+   "cas": "319-84-6",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "(+)-alfa-HCH",
+   "nombre_quimico": "1α,2α,3β,4α,5β,6β-",
+   "cas": "119911-",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "(-)-alfa-HCH",
+   "nombre_quimico": "1α,2α,3β,4α,5β,6α-",
+   "cas": "119911-",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Beta-HCH",
+   "nombre_quimico": "1α,2β,3α,4β,5α,6β-",
+   "cas": "319-85-7",
+   "sinonimos": [
+    "PeCB                       CAS: 1,2,3,4,5-"
+   ]
+  },
+  {
+   "sustancia_activa": "Pentaclorobenceno",
+   "nombre_quimico": "1,2,3,4,5-",
+   "cas": "608-93-5",
+   "sinonimos": [
+    "PeCB                       CAS: 1,2,3,4,5-"
+   ]
+  },
+  {
+   "sustancia_activa": "Endosulfán",
+   "nombre_quimico": "Sulfito de 1,4,5,6,7,7-",
+   "cas": "115-29-7",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Alfa-endosulfán",
+   "nombre_quimico": "Sulfito de 1,4,5,6,7,7-",
+   "cas": "959-98-8",
+   "sinonimos": [
+    "Endosulfán (I)             en-2,3-ilenbismetileno); 3-         19595-59-6,"
+   ]
+  },
+  {
+   "sustancia_activa": "Beta-endosulfán",
+   "nombre_quimico": "Sulfito de 1,4,5,6,7,7-",
+   "cas": "33213-65-",
+   "sinonimos": [
+    "Endosulfán (II)            en-2,3-ilenbismetileno); 3-         antiguamente,"
+   ]
+  },
+  {
+   "sustancia_activa": "Alacloro",
+   "nombre_quimico": "2-Cloro-2’,6’-dietil-N-",
+   "cas": "15972-60-",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Aldicarb",
+   "nombre_quimico": "O-",
+   "cas": "116-06-3",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Carbofurano",
+   "nombre_quimico": "Metilcarbamato de",
+   "cas": "1563-66-2",
+   "sinonimos": [
+    "Azinfosmetilo              benzotriazin-3-ilmetilo y de                                      importa"
+   ]
+  },
+  {
+   "sustancia_activa": "Azinfós-metilo",
+   "nombre_quimico": "Fosforoditioato de S-",
+   "cas": "86-50-0",
+   "sinonimos": [
+    "Azinfosmetilo              benzotriazin-3-ilmetilo y de                                      importa",
+    "Acefato-met                CAS: Fosforamidotioato de           CE: 233-606-0                 importa"
+   ]
+  },
+  {
+   "sustancia_activa": "Metamidofós",
+   "nombre_quimico": "Fosforamidotioato de",
+   "cas": "10265-92-",
+   "sinonimos": [
+    "Acefato-met                CAS: Fosforamidotioato de           CE: 233-606-0                 importa"
+   ]
+  },
+  {
+   "sustancia_activa": "Clorpirifós",
+   "nombre_quimico": "Fosforotioato de O,O-",
+   "cas": "2921-88-2",
+   "sinonimos": [
+    "Clorpirifós-etilo          piridilo                                                          importa"
+   ]
+  },
+  {
+   "sustancia_activa": "Clorpirifós-metilo",
+   "nombre_quimico": "Fosforotioato de O,O-",
+   "cas": "5598-13-0",
+   "sinonimos": [
+    "Dicloruro de                                                                                 importa"
+   ]
+  },
+  {
+   "sustancia_activa": "Dicloruro de Paraquat",
+   "nombre_quimico": "UIQPA y",
+   "cas": "1910-42-5",
+   "sinonimos": [
+    "Dicloruro de                                                                                 importa"
+   ]
+  },
+  {
+   "sustancia_activa": "Metomilo",
+   "nombre_quimico": "N-",
+   "cas": "16752-77-",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Binapacrilo",
+   "nombre_quimico": "3-Metilbut-2-enoato de",
+   "cas": "485-31-4",
+   "sinonimos": [
+    "Difolatán                  eno-1,2-dicarboximida;              (isómero"
+   ]
+  },
+  {
+   "sustancia_activa": "Captafol",
+   "nombre_quimico": "N-(1,1,2,2-",
+   "cas": "2425-06-",
+   "sinonimos": [
+    "Difolatán                  eno-1,2-dicarboximida;              (isómero"
+   ]
+  },
+  {
+   "sustancia_activa": "Clorobencilato",
+   "nombre_quimico": "4,4′-Diclorobencilato",
+   "cas": "510-15-6",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Dicloruro de etileno",
+   "nombre_quimico": "1,2-Dicloroetano.",
+   "cas": "107-06-2",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "DNOC",
+   "nombre_quimico": "4,6-Dinitro-o-cresol.",
+   "cas": "534-52-1",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "DNOC-amonio",
+   "nombre_quimico": "4,6-Dinitro-o-cresolato",
+   "cas": "2980-64-5",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "DNOC-potasio",
+   "nombre_quimico": "4,6-Dinitro-o-cresolato",
+   "cas": "5787-96-2",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "DNOC-sodio",
+   "nombre_quimico": "4,6-Dinitro-o-cresolato",
+   "cas": "2312-76-7",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Dinoseb",
+   "nombre_quimico": "(RS)-2-sec-Butil-4,6-",
+   "cas": "88-85-7",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Acetato de dinoseb",
+   "nombre_quimico": "Acetato de (RS)-2-",
+   "cas": "2813-95-8",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Dinoseb-amonio",
+   "nombre_quimico": "(RS)-2-sec-Butil-4,6-",
+   "cas": "6365-83-9",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Dinoseb-diolamina",
+   "nombre_quimico": "(RS)-2-sec-Butil-4,6-",
+   "cas": "53404-43-",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Dinoseb-isopropilamonio",
+   "nombre_quimico": "(RS)-2-sec-Butil-4,6-",
+   "cas": "71735-19-",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Dinoseb-sodio",
+   "nombre_quimico": "(RS)-2-sec-Butil-4,6-",
+   "cas": "35040-03-",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Dinoseb-trolamina",
+   "nombre_quimico": "(RS)-2-sec-Butil-4,6-",
+   "cas": "6420-47-9",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Fluoroacetamida",
+   "nombre_quimico": "2-Fluoroacetamida.",
+   "cas": "640-19-7",
+   "sinonimos": [
+    "Compuesto 1081"
+   ]
+  },
+  {
+   "sustancia_activa": "Forato",
+   "nombre_quimico": "Fosforoditioato de",
+   "cas": "298-02-2",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Fosfamidón",
+   "nombre_quimico": "Fosfato de (EZ)-2-",
+   "cas": "13171-21-",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "(Z)-Fosfamidón",
+   "nombre_quimico": "Fosfato de (Z)-2-cloro-",
+   "cas": "2783-98-4",
+   "sinonimos": [
+    "β-Fosfamidón               dimetilo; (Z)-2-Cloro-3-",
+    "α-Fosfamidón               dimetilo; (E)-2-Cloro-3-"
+   ]
+  },
+  {
+   "sustancia_activa": "(E)-Fosfamidón",
+   "nombre_quimico": "Fosfato de (E)-2-cloro-",
+   "cas": "297-99-4",
+   "sinonimos": [
+    "α-Fosfamidón               dimetilo; (E)-2-Cloro-3-"
+   ]
+  },
+  {
+   "sustancia_activa": "HCH",
+   "nombre_quimico": "1,2,3,4,5,6-",
+   "cas": "608-73-1",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Delta-HCH",
+   "nombre_quimico": "1α,2α,3α,4β,5α,6β-",
+   "cas": "319-86-8",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Épsilon-HCH",
+   "nombre_quimico": "1α,2α,3α,4β,5β,6β-",
+   "cas": "6108-10-7",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Dseta-HCH",
+   "nombre_quimico": "1α,2α,3α,4α,5α,6α-",
+   "cas": "6108-11-8",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Eta-HCH",
+   "nombre_quimico": "1α,2α,3α,4α,5β,6β-",
+   "cas": "6108-12-9",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Zeta-HCH",
+   "nombre_quimico": "1α,2α,3α,4α,5α,6β-",
+   "cas": "6108-13-0",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Monocrotofós",
+   "nombre_quimico": "Fosfato de dimetilo y",
+   "cas": "6923-22-4",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Óxido de etileno",
+   "nombre_quimico": "Oxirano.",
+   "cas": "75-21-8",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Triclorfón",
+   "nombre_quimico": "(RS)-2,2,2-Tricloro-1-",
+   "cas": "52-68-6",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Dicofol",
+   "nombre_quimico": "2,2,2-Tricloro-1,1-",
+   "cas": "115-32-2",
+   "sinonimos": [
+    "4,4’-Dicofol               CAS: 4-Cloro-α-(4-clorofenil)-"
+   ]
+  },
+  {
+   "sustancia_activa": "p,p’-Dicofol",
+   "nombre_quimico": "2,2,2-Tricloro-1,1-",
+   "cas": "115-32-2",
+   "sinonimos": [
+    "4,4’-Dicofol               CAS: 4-Cloro-α-(4-clorofenil)-"
+   ]
+  },
+  {
+   "sustancia_activa": "o,p’-Dicofol",
+   "nombre_quimico": "2,2,2-Tricloro-1-(2-",
+   "cas": "10606-46-",
+   "sinonimos": [
+    "2,4’-Dicofol               clorofenil)etanol.               CE: No tiene"
+   ]
+  },
+  {
+   "sustancia_activa": "Bromuro de metilo",
+   "nombre_quimico": "",
+   "cas": "74-83-9",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "de Sebo Etoxilado",
+   "nombre_quimico": "N-                           diamonio:",
+   "cas": "",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "(o Amina de sebo         (Fosfonatometil)glicinato de",
+   "nombre_quimico": "",
+   "cas": "69254-40-6",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "(fosfonometil)glicina",
+   "nombre_quimico": "",
+   "cas": "81591-81-3",
+   "sinonimos": []
+  },
+  {
+   "sustancia_activa": "Glifosato",
+   "nombre_quimico": "N-(fosfonometil) glicina",
+   "cas": "",
+   "sinonimos": [
+    "Glifosato y sus sales de dimetilamonio, monometilamonio, dietilamonio, se butilamonio y se butilamonio trimetilfosfato"
+   ]
+  }
+ ],
+ "restringidos": [
+  {
+   "sustancia_activa": "PARAQUAT",
+   "resolucion": "909/2001 y 3131/2001",
+   "restriccion": "Solo aplicaciones terrestres; aplicadores con equipo completo de proteccion personal. Formulaciones con emetico o vomitivo, colorante y agente de olor desagradable como factor de seguridad."
+  },
+  {
+   "sustancia_activa": "BROMURO DE METILO",
+   "resolucion": "6129/2017",
+   "restriccion": "Desde 2018 prohibida la distribucion, venta, tenencia y aplicacion de formulaciones con contenido inferior a 100% p/p. Solo cuarentena o preembarque con contenido igual o superior a 100% p/p."
+  }
+ ]
+}

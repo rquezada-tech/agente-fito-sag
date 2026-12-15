@@ -1,0 +1,43 @@
+name: tests
+
+"on":
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  deterministas:
+    name: Tests + evals deterministas
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Tests unitarios
+        run: python -m unittest discover -s tests -v
+
+      - name: Evals deterministas
+        run: python evals/run_evals.py --deterministicos
+
+      - name: Verificar datos oficiales versionados
+        run: python scripts/check_data.py
+
+  evals-llm:
+    name: Evals end-to-end con MiniMax
+    runs-on: ubuntu-latest
+    needs: deterministas
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Evals con LLM
+        env:
+          MINIMAX_API_KEY: ${{ secrets.MINIMAX_API_KEY }}
+        run: python evals/run_evals.py --llm
