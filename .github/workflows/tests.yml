@@ -26,6 +26,19 @@ jobs:
       - name: Verificar datos oficiales versionados
         run: python scripts/check_data.py
 
+  diagramas:
+    name: Diagramas Mermaid del README
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validar bloques Mermaid
+        run: python scripts/check_mermaid.py
+
   evals-llm:
     name: Evals end-to-end con MiniMax
     runs-on: ubuntu-latest

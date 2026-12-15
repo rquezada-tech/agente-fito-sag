@@ -476,6 +476,9 @@ PYTHONPATH=src .venv/bin/python -m unittest discover -s tests -v
 
 # Evals end-to-end con el modelo (requiere MINIMAX_API_KEY)
 .venv/bin/python evals/run_evals.py --llm
+
+# Validar que los diagramas Mermaid del README son sintacticamente correctos
+python3 scripts/check_mermaid.py
 ```
 
 | Suite | Resultado |

@@ -30,6 +30,14 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("consulta")
     c.add_argument("--modelo", default=MODELOS["M4"], choices=sorted(MODELOS.values()))
     c.add_argument("--ruta", default="openai", choices=["openai", "anthropic"])
+    c.add_argument("--max-iteraciones", type=int, default=6,
+                   help="Tope de iteraciones del loop de tool use")
+    c.add_argument("--max-tokens", type=int, default=4096,
+                   help="Tope de tokens por respuesta del modelo")
+    c.add_argument("--temperatura", type=float, default=0.1,
+                   help="Temperatura de muestreo (baja = mas determinista)")
+    c.add_argument("--timeout", type=int, default=180,
+                   help="Timeout de la llamada a la API, en segundos")
 
     b = sub.add_parser("buscar", help="Busca un producto en el registro SAG")
     b.add_argument("nombre")
@@ -51,7 +59,14 @@ def main(argv: list[str] | None = None) -> int:
     args = p.parse_args(argv)
 
     if args.cmd == "consultar":
-        agente = AgenteFito(modelo=args.modelo, ruta=args.ruta)
+        agente = AgenteFito(
+            modelo=args.modelo,
+            ruta=args.ruta,
+            max_iteraciones=args.max_iteraciones,
+            max_tokens=args.max_tokens,
+            temperatura=args.temperatura,
+            timeout=args.timeout,
+        )
         resultado = agente.ejecutar(args.consulta)
         _salida(resultado)
         return 0 if resultado.get("estado") == "APROBADO" else 1
@@ -71,8 +86,11 @@ def main(argv: list[str] | None = None) -> int:
         resumen = {
             "autorizados": len(reg.autorizados),
             "cancelados": len(reg.cancelados),
+            "sustancias_prohibidas": len(reg.prohibidos),
+            "sustancias_restringidas": len(reg.restringidos),
             "fecha_consulta": reg.hoy.isoformat(),
             "fuente": "SAG - datos abiertos (datos.gob.cl), Listado de Plaguicidas",
+            "aviso": "Proyecto de demostracion educativa. No esta en produccion.",
         }
         if args.json:
             _salida(resumen)
