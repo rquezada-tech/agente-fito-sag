@@ -608,4 +608,4 @@ MIT — ver [`LICENSE`](LICENSE).
 
 ---
 
-Rodrigo Quezada Lastra
+**MSc. Rodrigo Quezada Lastra**
