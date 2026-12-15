@@ -5,9 +5,12 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "agente-fito-sag"
 version = "0.1.0"
-description = "Agente LLM (MiniMax) que valida planes de aplicacion de plaguicidas contra el registro SAG Chile y la NT 209 (LMR)"
+description = "Demo educativa: agente LLM (MiniMax) que valida planes de aplicacion de plaguicidas contra el registro SAG Chile y la NT 209 (LMR). No esta en produccion."
 requires-python = ">=3.11"
 dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/rquezada-tech/agente-fito-sag"
 
 [project.optional-dependencies]
 dev = ["pytest>=8,<9"]

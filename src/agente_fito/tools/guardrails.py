@@ -35,9 +35,16 @@ class Bloqueo:
 
 
 def g_producto_no_registrado(registro: RegistroSAG, nombre: str) -> Bloqueo | None:
-    """El producto debe existir en el registro de autorizados del SAG."""
-    if registro.buscar_por_nombre(nombre):
+    """El producto debe existir en el registro de autorizados del SAG.
+
+    La decision usa coincidencia EXACTA (normalizada). Un nombre aproximado
+    NO da por registrado un producto: 'ACTELLIC AGRO 50' no existe aunque
+    'ACTELLIC AGRO' si. El fuzzy matching solo sirve para SUGERIR candidatos
+    cuando el nombre exacto falla.
+    """
+    if registro.existe_nombre_exacto(nombre):
         return None
+
     cancelado = registro.buscar_cancelado(nombre)
     if cancelado:
         return Bloqueo(
@@ -51,15 +58,29 @@ def g_producto_no_registrado(registro: RegistroSAG, nombre: str) -> Bloqueo | No
             requisito="Usar un producto vigente en el registro de autorizados.",
             datos={"cancelado": cancelado},
         )
+
+    candidatos = registro.candidatos_aproximados(nombre)
+    nombres_candidatos = [
+        f.get("NOMBRE COMERCIAL", "") for f in candidatos
+    ]
+    pista = (
+        f" Nombres similares en el registro: {', '.join(nombres_candidatos)}."
+        if nombres_candidatos
+        else ""
+    )
     return Bloqueo(
         codigo="SAG-002-PRODUCTO-NO-REGISTRADO",
         severidad="BLOQUEO",
         mensaje=(
             f"'{nombre}' no fue encontrado en el registro de plaguicidas autorizados "
             f"del SAG (base local: {len(registro.autorizados)} registros)."
+            f"{pista}"
         ),
         requisito="Verificar el nombre comercial exacto en la etiqueta o en el registro SAG.",
-        datos={"nombre_buscado": nombre},
+        datos={
+            "nombre_buscado": nombre,
+            "candidatos_similares": nombres_candidatos,
+        },
     )
 
 
@@ -83,7 +104,7 @@ def g_por_vencer(estado: dict[str, Any], margen_dias: int = 90) -> Bloqueo | Non
     """Aviso cuando la autorizacion vence dentro del margen configurado."""
     if estado.get("estado") == "POR_VENCER":
         return Bloqueo(
-            codigo="SAG-004-AUTORIZACION-POR-VENCER",
+            codigo="SAG-006-AUTORIZACION-POR-VENCER",
             severidad="ADVERTENCIA",
             mensaje=(
                 f"La autorizacion de '{estado.get('nombre_comercial')}' vence en "

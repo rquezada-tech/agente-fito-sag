@@ -306,3 +306,96 @@ class TestParsingPlan(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
+
+
+class TestCoincidenciaExactaDeNombres(unittest.TestCase):
+    """Regresion: un nombre aproximado NO da por registrado un producto.
+
+    Bug encontrado: el guardrail usaba matching fuzzy, por lo que
+    'ACTELLIC AGRO 50' (nombre inexistente) pasaba el control y el plan
+    quedaba APROBADO con un producto que no existe.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        cls.reg = RegistroSAG.cargar(hoy=FECHA)
+
+    def test_nombre_inventado_se_bloquea(self):
+        b = g_producto_no_registrado(self.reg, "ACTELLIC AGRO 50")
+        self.assertIsNotNone(b)
+        self.assertEqual(b.codigo, "SAG-002-PRODUCTO-NO-REGISTRADO")
+
+    def test_nombre_existente_pasa(self):
+        self.assertIsNone(g_producto_no_registrado(self.reg, "ACTELLIC AGRO"))
+
+    def test_nombre_con_tildes_pasa(self):
+        """'ACTELLIC AGRO' con distinta capitalizacion y espacios extra."""
+        self.assertIsNone(g_producto_no_registrado(self.reg, "  actellic agro "))
+
+    def test_fragmento_corto_no_genera_falsos_positivos(self):
+        """'ZORO' existe; 'ZOR' no. Con nombres <=4 chars el fuzzy es peligroso."""
+        self.assertIsNone(g_producto_no_registrado(self.reg, "ZORO"))
+        self.assertIsNotNone(g_producto_no_registrado(self.reg, "ZORO X"))
+
+    def test_bloqueo_sugiere_candidatos(self):
+        b = g_producto_no_registrado(self.reg, "ACTELLIC AGRO 50")
+        self.assertIsNotNone(b)
+        self.assertIn("candidatos_similares", b.datos)
+        self.assertTrue(b.datos["candidatos_similares"])
+
+    def test_estado_producto_usa_exacta(self):
+        from agente_fito.planificador import Planificador
+
+        pl = Planificador(self.reg)
+        self.assertIsNotNone(pl.estado_producto("ACTELLIC AGRO"))
+        self.assertIsNone(pl.estado_producto("ACTELLIC AGRO 50"))
+
+    def test_sustancia_usa_exacta(self):
+        from agente_fito.planificador import Planificador
+
+        pl = Planificador(self.reg)
+        self.assertEqual(pl.sustancia_del_registro("ACTELLIC AGRO"), "PIRIMIFÓS-METILO")
+        self.assertEqual(pl.sustancia_del_registro("ACTELLIC AGRO 50"), "")
+
+
+class TestCodigosDeGuardrailUnicos(unittest.TestCase):
+    """Regresion: SAG-004 estaba duplicado (por-vencer y sustancia-prohibida)."""
+
+    def test_no_hay_codigos_duplicados(self):
+        import inspect
+        import re
+
+        from agente_fito.tools import guardrails as G
+
+        codigos: dict[str, list[str]] = {}
+        for nombre, fn in inspect.getmembers(G, inspect.isfunction):
+            if not nombre.startswith("g_"):
+                continue
+            for m in re.finditer(r'codigo="([^"]+)"', inspect.getsource(fn)):
+                codigos.setdefault(m.group(1), []).append(nombre)
+
+        duplicados = {c: f for c, f in codigos.items() if len(f) > 1}
+        self.assertEqual(duplicados, {}, f"codigos duplicados: {duplicados}")
+
+
+class TestParametrosDelAgente(unittest.TestCase):
+    """Regresion: self.max_tokens no existia -> AttributeError en el reintento."""
+
+    def test_agente_expone_los_parametros_de_llamada(self):
+        from agente_fito.agente import AgenteFito
+
+        a = AgenteFito()
+        for attr in ("max_tokens", "temperatura", "timeout", "max_iteraciones", "modelo", "ruta"):
+            self.assertTrue(hasattr(a, attr), f"falta {attr}")
+
+
+class TestLmrEsquemaDeHerramienta(unittest.TestCase):
+    """El schema de la tool debe declarar lmr_explicito (lo usa el codigo)."""
+
+    def test_schema_declara_lmr_explicito(self):
+        from agente_fito.agente import AgenteFito
+
+        a = AgenteFito()
+        tools = {t["function"]["name"]: t["function"] for t in a._herramientas()}
+        props = tools["consultar_lmr"]["parameters"]["properties"]
+        self.assertIn("lmr_explicito", props)

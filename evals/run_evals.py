@@ -112,6 +112,14 @@ CASOS_DETERMINISTOS = [
         "esperado": "RECHAZADO", "codigo": "DAT-001-DATOS-INSUFICIENTES",
     },
     {
+        # Regresion: un nombre INVENTADO (el real es "ACTELLIC AGRO") no debe
+        # pasar el control por matching fuzzy.
+        "nombre": "nombre_inventado_bloqueado",
+        "plan": {"producto": "ACTELLIC AGRO 50", "mercado": "chile", "alimento": "tomate",
+                 "dosis_kg_ha": 0.5},
+        "esperado": "RECHAZADO", "codigo": "SAG-002-PRODUCTO-NO-REGISTRADO",
+    },
+    {
         "nombre": "plan_valido_aprobado",
         "plan": {"producto": "ACTELLIC AGRO", "dosis_kg_ha": 0.5,
                  "rango_dosis_etiqueta": [0.3, 0.6], "dias_carencia_propuestos": 14,

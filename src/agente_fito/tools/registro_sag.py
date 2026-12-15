@@ -96,6 +96,49 @@ class RegistroSAG:
                 parciales.append(fila)
         return exactas + parciales
 
+    def existe_nombre_exacto(self, nombre: str) -> bool:
+        """True si el nombre comercial EXISTE tal cual (comparacion normalizada).
+
+        Distingue "ACTELLIC AGRO" (existe) de "ACTELLIC AGRO 50" (NO existe:
+        es un nombre inventado). El fuzzy matching NO sirve para decidir si un
+        producto esta registrado: sirve solo para sugerir candidatos.
+        """
+        q = _norm(nombre)
+        if not q:
+            return False
+        return any(
+            _norm(f.get("NOMBRE COMERCIAL", "")) == q for f in self.autorizados
+        )
+
+    def candidatos_aproximados(self, nombre: str, limite: int = 5) -> list[dict[str, Any]]:
+        """Nombres cercanos, para sugerir al usuario cuando el exacto no existe.
+
+        La busqueda es BIDIRECCIONAL: el nombre buscado puede ser mas largo
+        que el del registro ('ACTELLIC AGRO 50' -> 'ACTELLIC AGRO') o mas
+        corto. El guard de longitud evita falsos positivos con fragmentos
+        cortos: 13 nombres del registro tienen 4 caracteres o menos.
+        """
+        q = _norm(nombre)
+        if not q:
+            return []
+        if len(q) < 4:
+            return []
+
+        candidatos: list[dict[str, Any]] = []
+        for fila in self.autorizados:
+            n = _norm(fila.get("NOMBRE COMERCIAL", ""))
+            if not n:
+                continue
+            if q in n or n in q:
+                # a mayor coincidencia, primero
+                if n in q:
+                    # el nombre del registro esta contenido en el buscado:
+                    # prefijarlo para que el mas cercano salga primero
+                    candidatos.insert(0, fila)
+                else:
+                    candidatos.append(fila)
+        return candidatos[:limite]
+
     def buscar_por_sustancia(self, sustancia: str) -> list[dict[str, Any]]:
         q = _norm(sustancia)
         if not q:
@@ -106,7 +149,10 @@ class RegistroSAG:
         ]
 
     def buscar_cancelado(self, nombre: str) -> dict[str, Any] | None:
+        """Producto cancelado con nombre EXACTO (normalizado)."""
         q = _norm(nombre)
+        if not q:
+            return None
         for fila in self.cancelados:
             if q == _norm(fila.get("NOMBRE COMERCIAL", "")):
                 return fila

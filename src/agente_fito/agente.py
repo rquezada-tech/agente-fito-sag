@@ -63,12 +63,18 @@ class AgenteFito:
         api_key: str | None = None,
         max_iteraciones: int = 6,
         ruta: str = "openai",
+        max_tokens: int = 4096,
+        temperatura: float = 0.1,
+        timeout: int = 180,
     ) -> None:
         self.planificador = planificador or Planificador()
         self.modelo = modelo
         self.api_key = api_key
         self.max_iteraciones = max_iteraciones
         self.ruta = ruta
+        self.max_tokens = max_tokens
+        self.temperatura = temperatura
+        self.timeout = timeout
 
     # ------------------------------------------------------------------
     # Herramientas expuestas al modelo
@@ -107,6 +113,13 @@ class AgenteFito:
                         "properties": {
                             "plaguicida": {"type": "string"},
                             "alimento": {"type": "string"},
+                            "lmr_explicito": {
+                                "type": "number",
+                                "description": (
+                                    "LMR nominal ya existente en la NT 209 para esta "
+                                    "combinacion. Dejarlo fuera si no se conoce."
+                                ),
+                            },
                             "lmr_codex": {"type": "number"},
                             "lmr_union_europea": {"type": "number"},
                             "lmr_estados_unidos": {"type": "number"},
@@ -131,11 +144,17 @@ class AgenteFito:
                     "motivo": "PRODUCTO_CANCELADO",
                     "detalle": cancelado,
                 }
-            similares = self.planificador.buscar_producto(prod)[:5]
+            # Coincidencia EXACTA fallida: se sugieren candidatos, sin darlos
+            # por registrados. El modelo debe usar el nombre exacto.
+            candidatos = [
+                self.planificador.reg.estado(f)
+                for f in self.planificador.reg.candidatos_aproximados(prod)
+            ]
             return {
                 "encontrado": False,
                 "motivo": "NO_ENCONTRADO_EN_REGISTRO",
-                "similares": similares,
+                "candidatos_sugeridos": [c["nombre_comercial"] for c in candidatos],
+                "detalle": candidatos,
             }
 
         if nombre == "consultar_lmr":
@@ -172,6 +191,9 @@ class AgenteFito:
                     sistema=SISTEMA,
                     api_key=self.api_key,
                     ruta=self.ruta,
+                    temperatura=self.temperatura,
+                    max_tokens=self.max_tokens,
+                    timeout=self.timeout,
                 )
             except ErrorMinimax as ex:
                 return {
@@ -267,8 +289,12 @@ class AgenteFito:
                             ],
                         ),
                         model=self.modelo,
+                        sistema=SISTEMA,
+                        api_key=self.api_key,
+                        ruta=self.ruta,
                         temperatura=0.0,
                         max_tokens=self.max_tokens,
+                        timeout=self.timeout,
                     )
                 except ErrorMinimax as ex2:
                     return {

@@ -1,5 +1,8 @@
 """Agente Fito SAG: planificacion fitoquimica validada contra fuentes oficiales.
 
+PROYECTO DE DEMOSTRACION CON FINES EDUCATIVOS. No esta en produccion y no debe
+usarse para tomar decisiones agronómicas reales.
+
 Un agente LLM (MiniMax) que redacta planes de aplicacion de plaguicidas para
 cultivos en Chile y los valida contra:
 

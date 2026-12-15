@@ -20,7 +20,7 @@ from typing import Any
 
 from .tools.lmr import LMR, resolver_lmr
 from .tools.guardrails import Bloqueo, evaluar
-from .tools.registro_sag import RegistroSAG, registro
+from .tools.registro_sag import RegistroSAG, _norm, registro
 
 ESQUEMA_PLAN = {
     "producto": "Nombre comercial exacto del plaguicida",
@@ -82,12 +82,25 @@ class Planificador:
     def buscar_por_sustancia(self, sustancia: str) -> list[dict[str, Any]]:
         return [self.reg.estado(f) for f in self.reg.buscar_por_sustancia(sustancia)]
 
-    def estado_producto(self, nombre: str) -> dict[str, Any] | None:
-        """Estado del primer producto que coincide exactamente con el nombre."""
-        for fila in self.reg.buscar_por_nombre(nombre):
-            if fila.get("NOMBRE COMERCIAL", "").strip().upper() == nombre.strip().upper():
-                return self.reg.estado(fila)
+    def _fila_exacta(self, nombre: str) -> dict[str, Any] | None:
+        """Fila del registro cuyo nombre comercial coincide EXACTAMENTE.
+
+        Usa la misma normalizacion que el guardrail SAG-002, para que el
+        veredicto del guardrail y los datos normativos que se usan despues
+        provengan SIEMPRE de la misma fila.
+        """
+        q = _norm(nombre)
+        if not q:
+            return None
+        for fila in self.reg.autorizados:
+            if _norm(fila.get("NOMBRE COMERCIAL", "")) == q:
+                return fila
         return None
+
+    def estado_producto(self, nombre: str) -> dict[str, Any] | None:
+        """Estado del producto cuyo nombre coincide exactamente."""
+        fila = self._fila_exacta(nombre)
+        return self.reg.estado(fila) if fila else None
 
     def sustancia_del_registro(self, nombre_producto: str) -> str:
         """Sustancia activa SEGUN EL REGISTRO (fuente de verdad), no segun el modelo.
@@ -95,12 +108,9 @@ class Planificador:
         Se usa para resolver la sustancia activa antes de evaluar guardrails:
         si el modelo la omite o la escribe mal, el registro manda.
         """
-        for fila in self.reg.buscar_por_nombre(nombre_producto):
-            if fila.get("NOMBRE COMERCIAL", "").strip().upper() == nombre_producto.strip().upper():
-                return str(fila.get("SUSTANCIAS ACTIVAS", "") or "").strip()
-        coincidencias = self.reg.buscar_por_nombre(nombre_producto)
-        if coincidencias:
-            return str(coincidencias[0].get("SUSTANCIAS ACTIVAS", "") or "").strip()
+        fila = self._fila_exacta(nombre_producto)
+        if fila:
+            return str(fila.get("SUSTANCIAS ACTIVAS", "") or "").strip()
         return ""
 
     def lmr_para(self, plan: dict[str, Any]) -> LMR:

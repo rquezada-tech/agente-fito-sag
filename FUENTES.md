@@ -1,5 +1,11 @@
 # Fuentes oficiales y normativa
 
+> [!IMPORTANT]
+> **Proyecto de demostración con fines educativos. No está en producción.**
+> Las referencias que siguen documentan el origen de los datos del ejemplo
+> académico; no constituyen respaldo normativo para decisiones agronómicas
+> reales.
+
 Todo el contenido normativo de este repositorio proviene de fuentes oficiales
 chilenas. No hay datos inventados ni aproximados.
 
@@ -34,15 +40,23 @@ secuencia y el limite por defecto, y marca explicitamente como
 entrada nominal. Los LMR nominales por producto/alimento no estan versionados
 aqui: deben consultarse en la tabla oficial vigente.
 
-## Uso
+## Datos que NO estan en el repositorio
 
 Los datos de **etiqueta** (rango de dosis por hectarea, periodo de carencia,
 intervalos de re-aplicacion) no tienen fuente abierta en este repositorio.
 El agente los trata como no verificados y no bloquea por su ausencia: deben
 contrastarse contra la etiqueta fisica del producto.
 
-## Alcance legal
+Tampoco estan versionados los **LMR nominales** por combinacion
+plaguicida/alimento de la NT 209, porque la norma no se publica como dataset
+abierto. El agente implementa la *secuencia* del art. 6 y marca el resultado
+como `POR_DEFECTO` o `LD` cuando aplica la regla general, de modo que nunca
+se confunda un valor nominal con la regla general.
 
-Este repositorio es una demostracion tecnica. No constituye una recomendacion
-fitoquimica ni sustituye el juicio profesional ni la consulta de la etiqueta
-oficial vigente.
+## Alcance
+
+Este repositorio es un **ejemplo academico con fines educativos**, construido
+para demostrar un patron de arquitectura de agentes LLM (el modelo propone,
+el codigo decide). **No esta en produccion**, no tiene soporte ni garantia de
+disponibilidad, y no constituye una recomendacion fitoquimica ni sustituye el
+juicio profesional ni la consulta de la etiqueta oficial vigente.
